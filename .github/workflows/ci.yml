@@ -16,7 +16,7 @@ jobs:
 
     steps:
       - name: Checkout into talent_rag/
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: talent_rag
 
@@ -48,7 +48,7 @@ jobs:
   docker-build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build API image
         run: docker build -f docker/Dockerfile.api -t talent-rag-api:ci .
       - name: Build UI image
