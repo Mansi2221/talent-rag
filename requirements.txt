@@ -36,6 +36,6 @@ pytest-asyncio>=0.23.0
 pytest-cov>=4.1.0
 
 # Utilities
-tqdm>=4.66.0
+tqdm>=4.70.1
 loguru>=0.7.0
 tenacity>=8.2.0
