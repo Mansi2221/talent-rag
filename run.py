@@ -161,18 +161,26 @@ def main():
 
     setup_logging(args.log_level)
 
-    if args.command == "generate":
-        cmd_generate_data(args)
-    elif args.command == "build-index":
-        cmd_build_index(args)
-    elif args.command == "api":
-        cmd_run_api(args)
-    elif args.command == "ui":
-        cmd_run_ui(args)
-    elif args.command == "benchmark":
-        cmd_run_benchmark(args)
+    commands = {
+        "generate": cmd_generate_data,
+        "build-index": cmd_build_index,
+        "api": cmd_run_api,
+        "ui": cmd_run_ui,
+        "benchmark": cmd_run_benchmark,
+    }
+
+    if args.command in commands:
+        try:
+            commands[args.command](args)
+        except KeyboardInterrupt:
+            logger.info("Interrupted by user")
+            sys.exit(130)
+        except Exception as exc:
+            logger.error(f"Command '{args.command}' failed: {exc}")
+            sys.exit(1)
     else:
         parser.print_help()
+        sys.exit(1)
 
 
 if __name__ == "__main__":

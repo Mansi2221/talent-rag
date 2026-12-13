@@ -6,7 +6,7 @@ validation in the FastAPI backend.
 """
 
 from typing import Any, Optional
-from datetime import datetime
+from datetime import datetime, timezone
 from enum import Enum
 
 from pydantic import BaseModel, Field
@@ -272,7 +272,7 @@ class HealthResponse(BaseModel):
         description="Vector index status"
     )
     timestamp: datetime = Field(
-        default_factory=datetime.utcnow,
+        default_factory=lambda: datetime.now(timezone.utc),
         description="Response timestamp"
     )
 
