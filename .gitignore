@@ -1,6 +1,7 @@
 # Environment files
 .env
 .env.local
+.env.production
 
 # Python
 __pycache__/
@@ -11,22 +12,37 @@ __pycache__/
 venv/
 env/
 .venv/
+.eggs/
+*.egg
 
 # Data and indices
 data/candidates.json
 data/roles.json
 data/indices/
 
+# SQLite (job store databases)
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
 # IDE
 .idea/
 .vscode/
 *.swp
 *.swo
+*~
 
 # Testing
 .pytest_cache/
 .coverage
+coverage.xml
 htmlcov/
+
+# Type checking and linting
+.mypy_cache/
+.ruff_cache/
+.pytype/
 
 # Build
 dist/
@@ -39,3 +55,4 @@ build/
 # OS
 .DS_Store
 Thumbs.db
+._*
